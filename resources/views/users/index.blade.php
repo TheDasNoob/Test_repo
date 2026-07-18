@@ -26,6 +26,10 @@
         th, td { padding:10px; border-bottom:1px solid var(--border); text-align:left; }
         th { color:var(--muted); background: rgba(37,99,235,0.08); }
         tbody tr:hover { background: rgba(37,99,235,0.05); }
+        .nav-links { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:flex-end; }
+        .nav-shell { position: sticky; top: 12px; z-index: 20; margin: 8px 0 18px; padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,0.66); border: 1px solid var(--border); backdrop-filter: blur(14px); box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+        body.dark .nav-shell { background: rgba(15,23,42,0.68); }
+        .nav-chip { gap: 8px; }
     </style>
 </head>
 <body>
@@ -40,10 +44,19 @@
                     </div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <a class="btn btn-secondary" href="{{ route('inventory.index') }}">Inventory</a>
-                    <a class="btn btn-secondary" href="{{ route('master.categories') }}">Kategori</a>
-                    <a class="btn btn-secondary" href="{{ route('workflow.transfers') }}">Transfer</a>
-                    <button class="btn btn-secondary" type="button" onclick="document.body.classList.toggle('dark');">Toggle Tema</button>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('inventory.index') }}">📦 Inventory</a>
+                    <button class="btn btn-secondary nav-chip" type="button" onclick="document.body.classList.toggle('dark');">🌗 gelap/terang</button>
+                </div>
+            </div>
+
+            <div class="nav-shell">
+                <div class="nav-links">
+                    <a class="btn btn-secondary nav-chip" href="{{ route('master.categories') }}">🗂️ Kategori</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('master.locations') }}">📍 Lokasi</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('master.suppliers') }}">🏢 Supplier</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('workflow.transfers') }}">🔄 Transfer</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('workflow.maintenance') }}">🛠️ Maintenance</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('users.index') }}">👤 User</a>
                 </div>
             </div>
 

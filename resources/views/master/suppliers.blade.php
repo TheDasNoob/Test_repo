@@ -42,11 +42,19 @@
                     </div>
                 </div>
                 <div class="switch">
-                    <a class="btn btn-secondary" href="{{ route('inventory.index') }}">Inventory</a>
-                    <a class="btn btn-secondary" href="{{ route('master.categories') }}">Kategori</a>
-                    <a class="btn btn-secondary" href="{{ route('master.locations') }}">Lokasi</a>
-                    <a class="btn btn-secondary" href="{{ route('users.index') }}">User</a>
-                    <button onclick="document.body.classList.toggle('dark');">Toggle Tema</button>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('inventory.index') }}">📦 Inventory</a>
+                    <button class="btn btn-secondary nav-chip" type="button" onclick="document.body.classList.toggle('dark');">🌗 gelap/terang</button>
+                </div>
+            </div>
+
+            <div class="nav-shell">
+                <div class="nav-links">
+                    <a class="btn btn-secondary nav-chip" href="{{ route('master.categories') }}">🗂️ Kategori</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('master.locations') }}">📍 Lokasi</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('master.suppliers') }}">🏢 Supplier</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('workflow.transfers') }}">🔄 Transfer</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('workflow.maintenance') }}">🛠️ Maintenance</a>
+                    <a class="btn btn-secondary nav-chip" href="{{ route('users.index') }}">👤 User</a>
                 </div>
             </div>
 
