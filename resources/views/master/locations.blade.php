@@ -5,38 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Master Lokasi</title>
     <style>
-        :root {
-            --bg: #f8f9fa; --card: #ffffff; --text: #0a192f; --muted: #4a5568; --accent: #0056b3; --accent2: #d97706; --border: #d9e2ec;
-        }
-        body.dark { --bg: #0d1117; --card: #161b22; --text: #ffffff; --muted: #8b949e; --accent: #00c4cc; --accent2: #39ff14; --border: #30363d; }
-        body { margin:0; font-family: Inter, Arial, sans-serif; background: var(--bg); color: var(--text); transition: all .25s ease; }
+        :root { --bg: #07111f; --bg-2: #0f172a; --card: rgba(255,255,255,0.92); --text: #0f172a; --muted: #475569; --accent: #2563eb; --accent-2: #14b8a6; --border: rgba(148,163,184,0.24); --shadow: 0 20px 50px rgba(15,23,42,0.16); }
+        body.dark { --bg: #030712; --bg-2: #111827; --card: rgba(15,23,42,0.82); --text: #f8fafc; --muted: #cbd5e1; --accent: #38bdf8; --accent-2: #2dd4bf; --border: rgba(148,163,184,0.24); --shadow: 0 22px 50px rgba(2,6,23,0.45); }
+        body { margin:0; font-family: Inter, Arial, sans-serif; min-height:100vh; background: radial-gradient(circle at top left, rgba(37,99,235,0.2), transparent 35%), linear-gradient(135deg, var(--bg), var(--bg-2)); color: var(--text); transition: all .25s ease; }
         .container { max-width: 1200px; margin: 24px auto; padding: 20px; }
-        .card { background: var(--card); border:1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,.08); margin-bottom: 18px; }
-        .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-        .btn { display:inline-block; padding:10px 14px; border-radius: 10px; text-decoration:none; color:var(--text); border:1px solid var(--border); background: var(--accent); color:#fff; }
-        .btn-secondary { background: transparent; color: var(--text); }
-        .switch { display:inline-flex; align-items:center; gap:8px; }
-        .switch button { border:none; cursor:pointer; padding:8px 12px; border-radius:999px; background: var(--accent); color:#fff; }
+        .card { background: var(--card); border:1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); backdrop-filter: blur(16px); margin-bottom: 18px; }
+        .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
+        .brand-block { display:flex; align-items:center; gap:14px; min-width:0; }
+        .brand-block .logo { width:58px; height:58px; border-radius:18px; padding:8px; background: linear-gradient(135deg, rgba(37,99,235,0.18), rgba(20,184,166,0.16)); object-fit:contain; box-shadow:0 10px 24px rgba(15,23,42,0.12); flex-shrink:0; }
+        .brand-block h1 { margin:0; font-size: clamp(1.2rem, 2vw, 1.55rem); }
+        .brand-block p { margin:6px 0 0; color: var(--muted); font-size:.95rem; }
+        .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border-radius:999px; text-decoration:none; color:#fff; border:1px solid var(--border); background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 10px 20px rgba(37,99,235,0.16); }
+        .btn-secondary { background: rgba(255,255,255,0.72); color: var(--text); box-shadow:none; }
+        body.dark .btn-secondary { background: rgba(15,23,42,0.62); }
+        .switch { display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .switch button { border:none; cursor:pointer; padding:8px 12px; border-radius:999px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; }
         .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
         label { display:block; margin-bottom:6px; font-weight:600; }
-        input, textarea { width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background: transparent; color: var(--text); box-sizing:border-box; }
+        input, textarea { width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background: rgba(255,255,255,0.72); color: var(--text); box-sizing:border-box; }
+        body.dark input, body.dark textarea { background: rgba(15,23,42,0.56); }
         table { width:100%; border-collapse: collapse; margin-top:10px; }
         th, td { padding:10px; border-bottom:1px solid var(--border); text-align:left; }
-        th { color: var(--muted); }
-        .header-wrap { position: relative; padding-top: 48px; }
-        .logo { position: absolute; top: 10px; right: 10px; width: 54px; height: 54px; object-fit: contain; }
-        .logo.left { left: 10px; right: auto; }
+        th { color: var(--muted); background: rgba(37,99,235,0.08); }
+        tbody tr:hover { background: rgba(37,99,235,0.05); }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="card header-wrap">
-            <img src="{{ asset('bmp.svg') }}" class="logo" alt="logo">
-            <img src="{{ asset('bmp.svg') }}" class="logo left" alt="logo">
+        <div class="card">
             <div class="topbar">
-                <div>
-                    <h1 style="margin:0;">Electro-Medical Inventory</h1>
-                    <p style="margin:6px 0 0; color: var(--muted);">Alvio Wahyu Styawan</p>
+                <div class="brand-block">
+                    <img src="{{ asset('bmp.svg') }}" class="logo" alt="logo">
+                    <div>
+                        <h1>Electro-Medical Inventory</h1>
+                        <p>Alvio Wahyu Styawan</p>
+                    </div>
                 </div>
                 <div class="switch">
                     <a class="btn btn-secondary" href="{{ route('inventory.index') }}">Inventory</a>
