@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Lokasi</title>
+    <style>
+        :root {
+            --bg: #f8f9fa; --card: #ffffff; --text: #0a192f; --muted: #4a5568; --accent: #0056b3; --accent2: #d97706; --border: #d9e2ec;
+        }
+        body.dark { --bg: #0d1117; --card: #161b22; --text: #ffffff; --muted: #8b949e; --accent: #00c4cc; --accent2: #39ff14; --border: #30363d; }
+        body { margin:0; font-family: Inter, Arial, sans-serif; background: var(--bg); color: var(--text); transition: all .25s ease; }
+        .container { max-width: 1200px; margin: 24px auto; padding: 20px; }
+        .card { background: var(--card); border:1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,.08); margin-bottom: 18px; }
+        .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+        .btn { display:inline-block; padding:10px 14px; border-radius: 10px; text-decoration:none; color:var(--text); border:1px solid var(--border); background: var(--accent); color:#fff; }
+        .btn-secondary { background: transparent; color: var(--text); }
+        .switch { display:inline-flex; align-items:center; gap:8px; }
+        .switch button { border:none; cursor:pointer; padding:8px 12px; border-radius:999px; background: var(--accent); color:#fff; }
+        .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+        label { display:block; margin-bottom:6px; font-weight:600; }
+        input, textarea { width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background: transparent; color: var(--text); box-sizing:border-box; }
+        table { width:100%; border-collapse: collapse; margin-top:10px; }
+        th, td { padding:10px; border-bottom:1px solid var(--border); text-align:left; }
+        th { color: var(--muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="topbar">
+                <div>
+                    <h1 style="margin:0;">Master Lokasi</h1>
+                    <p style="margin:6px 0 0; color: var(--muted);">Kelola ruangan dan gedung penyimpanan.</p>
+                </div>
+                <div class="switch">
+                    <a class="btn btn-secondary" href="{{ route('inventory.index') }}">Inventory</a>
+                    <a class="btn btn-secondary" href="{{ route('master.categories') }}">Kategori</a>
+                    <a class="btn btn-secondary" href="{{ route('master.suppliers') }}">Supplier</a>
+                    <button onclick="document.body.classList.toggle('dark');">Toggle Tema</button>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ route('master.locations.store') }}">
+                @csrf
+                <div class="grid">
+                    <div><label>Nama Ruangan</label><input name="nama_ruangan" required></div>
+                    <div><label>Gedung</label><input name="gedung"></div>
+                    <div><label>Lantai</label><input name="lantai"></div>
+                    <div><label>Keterangan</label><textarea name="keterangan" rows="3"></textarea></div>
+                </div>
+                <div style="margin-top:12px;"><button class="btn" type="submit">Tambah Lokasi</button></div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-top:0;">Daftar Lokasi</h2>
+            <table>
+                <thead><tr><th>ID</th><th>Ruangan</th><th>Gedung</th><th>Lantai</th><th>Keterangan</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    @foreach ($items as $item)
+                        <tr>
+                            <td>{{ $item->id }}</td>
+                            <td>{{ $item->nama_ruangan }}</td>
+                            <td>{{ $item->gedung }}</td>
+                            <td>{{ $item->lantai }}</td>
+                            <td>{{ $item->keterangan }}</td>
+                            <td>
+                                <form method="POST" action="{{ route('master.locations.destroy', $item->id) }}" style="display:inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-secondary" type="submit" onclick="return confirm('Hapus?')">Hapus</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

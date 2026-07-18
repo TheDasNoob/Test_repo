@@ -5,35 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fb; color: #111827; }
+        :root {
+            --bg: #f8f9fa; --card: #ffffff; --text: #0a192f; --muted: #4a5568; --accent: #0056b3; --accent2: #d97706; --border: #d9e2ec;
+        }
+        body.dark { --bg: #0d1117; --card: #161b22; --text: #ffffff; --muted: #8b949e; --accent: #00c4cc; --accent2: #39ff14; --border: #30363d; }
+        body { font-family: Inter, Arial, sans-serif; margin: 0; background: var(--bg); color: var(--text); transition: all .25s ease; }
         .container { max-width: 1300px; margin: 24px auto; padding: 20px; }
-        .card { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); margin-bottom: 20px; }
-        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .btn { display: inline-block; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: white; background: #2563eb; border: none; cursor: pointer; }
-        .btn-danger { background: #dc2626; }
-        .btn-secondary { background: #6b7280; color: white; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: white; background: var(--accent); border: none; cursor: pointer; }
+        .btn-danger { background: var(--accent2); }
+        .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
         .alert { padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; }
         .alert-success { background: #dcfce7; color: #166534; }
         .alert-error { background: #fee2e2; color: #991b1b; }
         form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
         label { display: block; margin-bottom: 6px; font-weight: bold; }
-        input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db; box-sizing: border-box; }
+        input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); box-sizing: border-box; background: transparent; color: var(--text); }
         .full { grid-column: 1 / -1; }
         table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-        th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-        th { background: #f9fafb; }
+        th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+        th { background: rgba(0,0,0,.03); }
         .actions a { margin-right: 8px; }
+        .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="card">
             <div class="topbar">
-                <h1 style="margin:0;">Inventory</h1>
-                <form method="POST" action="{{ route('logout') }}" style="margin:0;">
-                    @csrf
-                    <button class="btn btn-secondary" type="submit">Logout</button>
-                </form>
+                <div>
+                    <h1 style="margin:0;">Biomedical Inventory</h1>
+                    <p style="margin:6px 0 0; color: var(--muted);">Clinical asset management with accessible dark/light workflow.</p>
+                </div>
+                <div class="nav-links">
+                    <a class="btn btn-secondary" href="{{ route('master.categories') }}">Kategori</a>
+                    <a class="btn btn-secondary" href="{{ route('master.locations') }}">Lokasi</a>
+                    <a class="btn btn-secondary" href="{{ route('master.suppliers') }}">Supplier</a>
+                    <button class="btn btn-secondary" type="button" onclick="document.body.classList.toggle('dark');">Toggle Tema</button>
+                    <form method="POST" action="{{ route('logout') }}" style="margin:0;">
+                        @csrf
+                        <button class="btn btn-secondary" type="submit">Logout</button>
+                    </form>
+                </div>
             </div>
 
             @if (session('success'))
