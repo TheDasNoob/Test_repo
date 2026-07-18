@@ -28,20 +28,28 @@
         th { background: rgba(0,0,0,.03); }
         .actions a { margin-right: 8px; }
         .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+        .header-wrap { position: relative; padding-top: 48px; }
+        .logo { position: absolute; top: 10px; right: 10px; width: 54px; height: 54px; object-fit: contain; }
+        .logo.left { left: 10px; right: auto; }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="card">
+        <div class="card header-wrap">
+            <img src="{{ asset('bmp.svg') }}" class="logo" alt="logo">
+            <img src="{{ asset('bmp.svg') }}" class="logo left" alt="logo">
             <div class="topbar">
                 <div>
-                    <h1 style="margin:0;">Biomedical Inventory</h1>
-                    <p style="margin:6px 0 0; color: var(--muted);">Clinical asset management with accessible dark/light workflow.</p>
+                    <h1 style="margin:0;">Electro-Medical Inventory</h1>
+                    <p style="margin:6px 0 0; color: var(--muted);">Alvio Wahyu Styawan</p>
                 </div>
                 <div class="nav-links">
                     <a class="btn btn-secondary" href="{{ route('master.categories') }}">Kategori</a>
                     <a class="btn btn-secondary" href="{{ route('master.locations') }}">Lokasi</a>
                     <a class="btn btn-secondary" href="{{ route('master.suppliers') }}">Supplier</a>
+                    <a class="btn btn-secondary" href="{{ route('workflow.transfers') }}">Transfer</a>
+                    <a class="btn btn-secondary" href="{{ route('workflow.maintenance') }}">Maintenance</a>
+                    <a class="btn btn-secondary" href="{{ route('users.index') }}">User</a>
                     <button class="btn btn-secondary" type="button" onclick="document.body.classList.toggle('dark');">Toggle Tema</button>
                     <form method="POST" action="{{ route('logout') }}" style="margin:0;">
                         @csrf
@@ -148,6 +156,13 @@
 
         <div class="card">
             <h2 style="margin-top:0;">Daftar Alat</h2>
+            <form method="GET" action="{{ route('inventory.index') }}" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, SN, merk, tipe..." style="max-width:320px;">
+                <button class="btn" type="submit">Cari</button>
+                @if (request('search'))
+                    <a class="btn btn-secondary" href="{{ route('inventory.index') }}">Reset</a>
+                @endif
+            </form>
             <table>
                 <thead>
                     <tr>
@@ -166,9 +181,9 @@
                 <tbody>
                     @forelse ($items as $item)
                         <tr>
-                            <td>{{ $item->nama_alat }}</td>
-                            <td>{{ $item->merk }}</td>
-                            <td>{{ $item->SN }}</td>
+                            <td>{{ $item->nama_alat ?? $item->name }}</td>
+                            <td>{{ $item->merk ?? '-' }}</td>
+                            <td>{{ $item->SN ?? $item->sku }}</td>
                             <td>{{ $item->nama_kategori ?? '-' }}</td>
                             <td>{{ $item->nama_ruangan ?? '-' }}</td>
                             <td>{{ $item->nama_supplier ?? '-' }}</td>
@@ -177,6 +192,7 @@
                             <td>{{ $item->status }}</td>
                             <td class="actions">
                                 <a class="btn btn-secondary" href="{{ route('inventory.edit', $item->id) }}">Edit</a>
+                                <a class="btn btn-secondary" href="{{ route('workflow.maintenance') }}?alat_id={{ $item->id }}">Maintenance</a>
                                 <form method="POST" action="{{ route('inventory.destroy', $item->id) }}" style="display:inline;">
                                     @csrf
                                     @method('DELETE')

@@ -23,20 +23,26 @@
         table { width:100%; border-collapse: collapse; margin-top:10px; }
         th, td { padding:10px; border-bottom:1px solid var(--border); text-align:left; }
         th { color: var(--muted); }
+        .header-wrap { position: relative; padding-top: 48px; }
+        .logo { position: absolute; top: 10px; right: 10px; width: 54px; height: 54px; object-fit: contain; }
+        .logo.left { left: 10px; right: auto; }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="card">
+        <div class="card header-wrap">
+            <img src="{{ asset('bmp.svg') }}" class="logo" alt="logo">
+            <img src="{{ asset('bmp.svg') }}" class="logo left" alt="logo">
             <div class="topbar">
                 <div>
-                    <h1 style="margin:0;">Master Lokasi</h1>
-                    <p style="margin:6px 0 0; color: var(--muted);">Kelola ruangan dan gedung penyimpanan.</p>
+                    <h1 style="margin:0;">Electro-Medical Inventory</h1>
+                    <p style="margin:6px 0 0; color: var(--muted);">Alvio Wahyu Styawan</p>
                 </div>
                 <div class="switch">
                     <a class="btn btn-secondary" href="{{ route('inventory.index') }}">Inventory</a>
                     <a class="btn btn-secondary" href="{{ route('master.categories') }}">Kategori</a>
                     <a class="btn btn-secondary" href="{{ route('master.suppliers') }}">Supplier</a>
+                    <a class="btn btn-secondary" href="{{ route('users.index') }}">User</a>
                     <button onclick="document.body.classList.toggle('dark');">Toggle Tema</button>
                 </div>
             </div>

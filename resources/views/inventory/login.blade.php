@@ -17,7 +17,8 @@
 </head>
 <body>
     <div class="card">
-        <h1>Login Inventory</h1>
+        <h1>Electro-Medical Inventory</h1>
+        <p style="margin-top:-8px; color:#6b7280;">Alvio Wahyu Styawan</p>
         @if ($errors->any())
             <div class="alert">{{ $errors->first() }}</div>
         @endif

@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\AssetWorkflowController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\MasterDataController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route('login');
+    return view('welcome');
 });
 
 Route::get('/login', [InventoryController::class, 'showLoginForm'])->name('login');
@@ -30,4 +32,18 @@ Route::middleware('web')->group(function () {
     Route::get('/master/suppliers', [MasterDataController::class, 'suppliers'])->name('master.suppliers');
     Route::post('/master/suppliers', [MasterDataController::class, 'storeSupplier'])->name('master.suppliers.store');
     Route::delete('/master/suppliers/{id}', [MasterDataController::class, 'destroySupplier'])->name('master.suppliers.destroy');
+
+    Route::get('/workflow/transfers', [AssetWorkflowController::class, 'transfers'])->name('workflow.transfers');
+    Route::post('/workflow/transfers', [AssetWorkflowController::class, 'storeTransfer'])->name('workflow.transfers.store');
+    Route::delete('/workflow/transfers/{id}', [AssetWorkflowController::class, 'destroyTransfer'])->name('workflow.transfers.destroy');
+
+    Route::get('/workflow/maintenance', [AssetWorkflowController::class, 'maintenance'])->name('workflow.maintenance');
+    Route::post('/workflow/maintenance', [AssetWorkflowController::class, 'storeMaintenance'])->name('workflow.maintenance.store');
+    Route::put('/workflow/maintenance/{id}', [AssetWorkflowController::class, 'updateMaintenance'])->name('workflow.maintenance.update');
+    Route::delete('/workflow/maintenance/{id}', [AssetWorkflowController::class, 'destroyMaintenance'])->name('workflow.maintenance.destroy');
+
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+    Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 });

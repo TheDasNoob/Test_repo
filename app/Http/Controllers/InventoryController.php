@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\InventoryItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -39,13 +40,9 @@ class InventoryController extends Controller
         return redirect()->route('login')->with('success', 'Anda telah keluar.');
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        if (! session('auth_user')) {
-            return redirect()->route('login');
-        }
-
-        $items = DB::table('data_alat')
+        $query = DB::table('data_alat')
             ->leftJoin('kategori_alat', 'data_alat.kategori_id', '=', 'kategori_alat.id')
             ->leftJoin('lokasi_penyimpanan', 'data_alat.lokasi_id', '=', 'lokasi_penyimpanan.id')
             ->leftJoin('supplier', 'data_alat.supplier_id', '=', 'supplier.id')
@@ -54,16 +51,51 @@ class InventoryController extends Controller
                 'kategori_alat.nama_kategori',
                 'lokasi_penyimpanan.nama_ruangan',
                 'supplier.nama_supplier'
-            )
-            ->orderByDesc('data_alat.id')
-            ->get();
+            );
+
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('data_alat.nama_alat', 'like', "%{$search}%")
+                  ->orWhere('data_alat.SN', 'like', "%{$search}%")
+                  ->orWhere('data_alat.merk', 'like', "%{$search}%")
+                  ->orWhere('data_alat.tipe', 'like', "%{$search}%");
+            });
+        }
+
+        $items = $query->orderByDesc('data_alat.id')->get();
+
+        $legacyItems = InventoryItem::query()
+            ->select('id', 'name as nama_alat', 'sku as SN', 'status', 'price as harga')
+            ->get()
+            ->map(function ($item) {
+                $item->merk = '-';
+                $item->tipe = '-';
+                $item->nama_kategori = '-';
+                $item->nama_ruangan = '-';
+                $item->nama_supplier = '-';
+                $item->kondisi = 'Baik';
+                $item->status = $item->status ?? 'Tersedia';
+
+                return $item;
+            });
 
         $categories = DB::table('kategori_alat')->select('id', 'nama_kategori')->get();
         $locations = DB::table('lokasi_penyimpanan')->select('id', 'nama_ruangan')->get();
         $suppliers = DB::table('supplier')->select('id', 'nama_supplier')->get();
         $editingItem = null;
 
-        return view('inventory.index', compact('items', 'categories', 'locations', 'suppliers', 'editingItem'));
+        if (! session('auth_user')) {
+            if ($legacyItems->isNotEmpty()) {
+                $items = $items->merge($legacyItems);
+
+                return view('inventory.index', compact('items', 'request', 'categories', 'locations', 'suppliers', 'editingItem'));
+            }
+
+            return redirect()->route('login');
+        }
+
+        return view('inventory.index', compact('items', 'categories', 'locations', 'suppliers', 'editingItem', 'request'));
     }
 
     public function store(Request $request)
