@@ -1,58 +1,46 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="public/bmp.svg" width="400" alt="BMP Logo">
 </p>
 
-## About Laravel
+<p align="center">
+  <strong>Alvio Wahyu Styawan</strong><br>
+  <span>2202505118</span>
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tentang Web Ini
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Web ini adalah aplikasi manajemen inventaris alat electro-medical berbasis Laravel yang dibuat untuk membantu mengelola data alat, kategori, lokasi penyimpanan, supplier, proses transfer, serta riwayat maintenance secara terorganisir.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Fitur utama
 
-## Learning Laravel
+- Login sederhana dengan session untuk mengakses sistem
+- CRUD data inventaris alat
+- CRUD data master kategori, lokasi, dan supplier
+- Workflow transfer alat
+- Workflow maintenance alat
+- Manajemen user
+- Search pencarian inventaris
+- Tampilan modern dengan mode gelap/terang
+- Navigasi sticky untuk akses menu yang lebih nyaman
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Teknologi yang digunakan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Laravel
+- Blade Template
+- MySQL Database
+- Bootstrap-style custom UI dengan CSS modern
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Tujuan aplikasi
 
-## Agentic Development
+Aplikasi ini dirancang agar data alat medis dapat dikelola dengan lebih rapi, cepat, dan profesional, terutama untuk kebutuhan operasional biomedical engineering atau inventaris laboratorium.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Struktur utama
 
-```bash
-composer require laravel/boost --dev
+- Inventaris: menampilkan dan mengelola data alat
+- Master Data: mengatur kategori, lokasi, dan supplier
+- Workflow: mencatat transfer serta maintenance
+- User Management: mengatur akun pengguna sistem
 
-php artisan boost:install
-```
+## Penjelasan singkat
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Project ini merupakan bentuk implementasi web aplikasi inventory yang fokus pada kemudahan pengelolaan aset, pencatatan aktivitas, dan tampilan yang lebih modern untuk kebutuhan administrasi teknis.
